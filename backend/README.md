@@ -1,28 +1,28 @@
-### Как запустить проект:
+### How to run the backend without Docker:
 
-Клонировать репозиторий и перейти в него в командной строке:
-
-```
-git clone https://github.com/yandex-praktikum/kittygram_backend.git
-```
+Clone the repository and go to the backend folder:
 
 ```
-cd kittygram_backend
+git clone https://github.com/KitFIy/kittygram_final.git
 ```
 
-Cоздать и активировать виртуальное окружение:
+```
+cd kittygram_final/backend
+```
+
+Create and activate a virtual environment (Python 3.9):
 
 ```
 python3 -m venv env
 ```
 
-* Если у вас Linux/macOS
+* On Linux/macOS
 
     ```
     source env/bin/activate
     ```
 
-* Если у вас windows
+* On Windows
 
     ```
     source env/scripts/activate
@@ -32,20 +32,25 @@ python3 -m venv env
 python3 -m pip install --upgrade pip
 ```
 
-Установить зависимости из файла requirements.txt:
+Install the dependencies from requirements.txt:
 
 ```
 pip install -r requirements.txt
 ```
 
-Выполнить миграции:
+Apply the migrations:
 
 ```
 python3 manage.py migrate
 ```
 
-Запустить проект:
+Run the project:
 
 ```
 python3 manage.py runserver
 ```
+
+Without the `POSTGRES_DB` environment variable the backend uses a local
+SQLite database, so no PostgreSQL server is needed for this mode. Set
+`DEBUG=True` in the environment if you want Django to serve the admin static
+files and media itself.

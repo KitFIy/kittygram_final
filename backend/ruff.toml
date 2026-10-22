@@ -1,0 +1,10 @@
+line-length = 79
+target-version = "py39"
+extend-exclude = ["migrations"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.per-file-ignores]
+# Django's default password validator paths are longer than 79 characters.
+"kittygram_backend/settings.py" = ["E501"]
