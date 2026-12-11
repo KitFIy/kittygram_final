@@ -14,15 +14,11 @@ docker compose -f docker-compose.production.yml down
 
 ## URLs
 - App: http://localhost:9000/
-- Sign up: http://localhost:9000/signup (`demo_cat` / `KittyDemo!2026`)
-- Sign in: http://localhost:9000/signin
-- Admin: http://localhost:9000/admin/
-- Create superuser:
-  ```powershell
-  docker compose -f docker-compose.production.yml exec backend python manage.py createsuperuser
-  ```
+- Sign in: http://localhost:9000/signin (`demo_cat` / `KittyDemo!2026`)
+- Sign up: http://localhost:9000/signup
+- Admin: http://localhost:9000/admin/ (`admin` / `KittyDemo!2026`)
 
-## API (PowerShell / Postman)
+## API (PowerShell)
 ```powershell
 Invoke-RestMethod -Method Post http://localhost:9000/api/users/ -ContentType "application/json" -Body '{"username":"demo_api","password":"KittyDemo!2026"}'
 $tok = (Invoke-RestMethod -Method Post http://localhost:9000/api/token/login/ -ContentType "application/json" -Body '{"username":"demo_api","password":"KittyDemo!2026"}').auth_token
